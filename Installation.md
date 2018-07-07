@@ -76,4 +76,50 @@ With this;
         }
 ```
 
-W> Be careful to include the last curly brace at the bottom of that block!
+**Be careful to include the last curly brace at the bottom of that block!**
+
+NGINX has its default web page location at `/var/www/html` on Raspbian. Change the permissions / ownership of that folder by running following two commands:
+
+```
+sudo chown -R www-data:pi /var/www/html/ 
+sudo chmod -R 770 /var/www/html/
+```
+
+This is necessary to let the 'pi' user edit the files in that location easily.
+
+Now let's create a suitable index.php test file with the following command:
+
+```
+echo "<?php phpinfo(); ?>" > /var/www/html/index.php
+```
+
+Restart the NGINX service so that the changes we have made can take effect:
+
+```
+sudo /etc/init.d/nginx restart
+```
+
+Go to to the IP address of our Pi in a browser (in the example we are using it's 10.1.1.120) and type it in to the URL bar to test. A default web page should be displayed;
+
+## Install the database and python script modules
+
+Crate and configure a new directory called monitoring in the `/srv` directory
+
+```
+sudo mkdir /srv/monitoring
+sudo chown -R www-data:pi /srv/monitoring/
+sudo chmod -R 770 /srv/monitoring/
+```
+
+Copy all the monitoring files into `/srv/monitoring/`
+
+Install sqlite, pip3, and a bunch of modules for writing the scripts that will let us access information.
+
+```
+sudo apt-get install sqlite3 python3-pip php7.0-sqlite3 libsnmp-dev
+pip3 install requests
+pip3 install mysqlclient
+pip3 install lxml
+pip3 install cssselect
+pip3 install python3-netsnmp
+```
