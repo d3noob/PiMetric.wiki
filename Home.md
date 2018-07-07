@@ -53,4 +53,4 @@ Like the management layer, this part of the project uses HTML, PHP and JavaScrip
 
 ## Installation
 
-The system has been created and tested on Raspberry Pi's but there is no reason why it wouldn't operate just fine on other Linux based systems. Full installation instructions are here.
+The system has been created and tested on Raspberry Pi's but there is no reason why it wouldn't operate just fine on other Linux based systems. Full installation instructions are [here](https://github.com/d3noob/PiMetric/wiki/Installation).
