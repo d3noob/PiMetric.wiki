@@ -50,3 +50,7 @@ The way that it displays information is designed to allow an overview of what me
 It is also designed to respond to alerts when the metrics exceed their stated operating parameters. This provides a mechanism to manage faults, error conditions and to aid troubleshooting.
 
 Like the management layer, this part of the project uses HTML, PHP and JavaScript. Bootstrap is at the front end and d3.js looks after the graphing components
+
+## Installation
+
+The system has been created and tested on Raspberry Pi's but there is no reason why it wouldn't operate just fine on other Linux based systems. Full installation instructions are here.
