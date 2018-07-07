@@ -99,7 +99,7 @@ Restart the NGINX service so that the changes we have made can take effect:
 sudo /etc/init.d/nginx restart
 ```
 
-Go to to the IP address of our Pi in a browser (in the example we are using it's 10.1.1.120) and type it in to the URL bar to test. A default web page should be displayed;
+Go to to the address of our Pi in a browser (in the example we are using it's http://pimetric.local, assuming that the host name was set during configuration of the Pi, but we could use the IP address of the Pi if necessary) and type it in to the URL bar to test. A default web page should be displayed;
 
 Copy all the files from the downloaded `html` directory into the `/var/www/html` directory on the Pi
 
