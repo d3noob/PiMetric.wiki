@@ -25,7 +25,7 @@ The project is roughly divided into three parts. The measurement core, the manag
 
 The measurement core focuses on getting information and recording it.
 
-It utilities separate processes to gather data in a programmatic way via Python based data gathering modules. These processes store measured values in a SQLite database. It contains a table for stored metric values and a table for the configuration.
+It utilities separate processes to gather data in a programmatic way via Python based data gathering modules. These processes store measured values in a [SQLite](https://www.sqlite.org/about.html) database. It contains a table for stored metric values and a table for the configuration.
 
 The metrics can be arranged in a hierarchy.  This is a tree structure to create greater context for evaluation.
 
@@ -37,7 +37,7 @@ The management is carried out using a simple CRUD system. This provides the abil
 
 The management system includes logging, validation and sanitization. This maintains the integrity of the SQLite database and the structure of the metrics. 
 
-It is built from HTML, PHP and JavaScript, using a lightly modified Bootstrap front end and some d3.js graphing components.
+It is built from HTML, PHP and JavaScript, using a lightly modified Bootstrap front end and some [d3.js](https://d3js.org/) graphing components.
 
 ### Operating
 
