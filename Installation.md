@@ -10,6 +10,10 @@ The starting point should be a Raspberry Pi with a fresh installation of Raspbia
 
 Also take the time to configure the locale, time appropriately along with network access. Either set the address as static or take a moment to give the Pi a host-name while in [raspi-config](https://www.raspberrypi.org/documentation/configuration/raspi-config.md). We will work on the assumption that the pi has the hostname `pimetric` and is therefore available at `pimetric.local`.
 
+For instructions on different possible setups see the following;
+
+* [Pi Zero W Headless](Pi-Zero-W-Headless-Setup)
+
 ## Update everything
 
 Make a start by updating and upgrading the OS:
