@@ -5,7 +5,7 @@ A monitoring system for infrastructure and services
 
 ## Overview
 
-PiMetric carries out regular checks on hardware and software services. It runs on a Raspberry Pi, but there is no reason why it couldn't scale up for larger installations.
+PiMetric carries out regular checks on hardware and software services. It runs on a [Raspberry Pi](https://www.raspberrypi.org), but there is no reason why it couldn't scale up for larger installations.
 
 It uses the concept of 'metrics'. Each 'metric' has a measurable value which is recorded and evaluated for correct operation.
 
@@ -37,7 +37,7 @@ The management is carried out using a simple CRUD system. This provides the abil
 
 The management system includes logging, validation and sanitization. This maintains the integrity of the SQLite database and the structure of the metrics. 
 
-It is built from HTML, PHP and JavaScript, using a lightly modified Bootstrap front end and some [d3.js](https://d3js.org/) graphing components.
+It is built from HTML, PHP and JavaScript, using a lightly modified [Bootstrap](http://getbootstrap.com/docs/3.3/) front end and [d3.js](https://d3js.org/) graphing components.
 
 ### Operating
 
