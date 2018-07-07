@@ -4,11 +4,27 @@ This is a set of very generic setup instructions to get a Raspberry Pi Zero W co
 
 # Get the image
 
-## Downloading
+## Downloading and writing
 
 The best place to source the latest version of the Raspbian Operating System is to go to the [raspberrypi.org](http://www.raspberrypi.org/downloads/) page; http://www.raspberrypi.org/downloads/. Download the 'Lite' version (which doesn't use a desktop GUI). Always try to download image files from the authoritative source!
 
-This guide is written assuming the 'Stretch' version is being sourced, but it is likely that others will follow a similar path.
+This guide is written assuming the 'Stretch' version of Raspbian is being sourced, but it is likely that others will follow a similar path.
+
+Download and install [Etcher](https://etcher.io/) and start it up.
+
+Select the Raspbian img file to install.
+
+Place the card in the reader and you should see Etcher automatically select it for writing (Etcher is very good at presenting options for installing that are **only** SD cards).
+
+Then click on 'Flash!' to burn the card.
+
+Etcher will write the image to the SD card. The time taken can vary a little, but it should only take about 3-4 minutes with a class 10 SD card.
+
+Once written, Etcher will validate the write process (this can be disabled if desired).
+
+When the process is finished Etcher will automatically unmount the SD card.
+
+We need to configure it for initial use, so unplug it and plug it back in again to mount it and we will make some adjustments before we put it into the Pi.
 
 # Configure the card
 
