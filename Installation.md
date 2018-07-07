@@ -115,7 +115,7 @@ sudo chmod -R 770 /srv/monitoring/
 
 Copy all the monitoring files into `/srv/monitoring/`
 
-Install sqlite, pip3, and a bunch of modules for writing the scripts that will let us access information.
+Install sqlite, pip3, and a bunch of modules for writing the scripts that will let us access information (Be aware of a fairly long delay when running the 'pip' commands below. Be patient).
 
 ```
 sudo apt-get install sqlite3 python3-pip php7.0-sqlite3 libsnmp-dev
