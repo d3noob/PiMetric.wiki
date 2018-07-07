@@ -8,6 +8,8 @@ The instructions below should be sufficient to get you running, assuming that yo
 
 The starting point should be a Raspberry Pi with a fresh installation of Raspbian loaded. It should also either have a keyboard / monitor connected or have ssh enabled with access from a remote computer. 
 
+Also take the time to configure the locale, time appropriately along with network access. Either set the address as static or take a moment to give the Pi a host-name while in [raspi-config](https://www.raspberrypi.org/documentation/configuration/raspi-config.md).
+
 ## Update everything
 
 Make a start by updating and upgrading the OS:
@@ -16,3 +18,4 @@ Make a start by updating and upgrading the OS:
 sudo apt-get update
 sudo apt-get upgrade
 ```
+
