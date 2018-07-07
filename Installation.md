@@ -134,7 +134,7 @@ To set up our schedule we need to edit the `crontab` file.
 crontab -e
 ```
 
-Once run it will open the crontab in the nano editor. We want to add in an entry at the end of the file that looks like the following;
+Add in an entry at the end of the file that looks like the following;
 
 ```
 * * * * * cd /srv/monitoring && python3 monitoring.py
