@@ -12,5 +12,7 @@ The starting point should be a Raspberry Pi with a fresh installation of Raspbia
 
 Make a start by updating and upgrading the OS:
 
-`sudo apt-get update`
-`sudo apt-get upgrade`
+```
+sudo apt-get update
+sudo apt-get upgrade
+```
