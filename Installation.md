@@ -7,3 +7,10 @@ The instructions below should be sufficient to get you running, assuming that yo
 # Pi setup
 
 The starting point should be a Raspberry Pi with a fresh installation of Raspbian loaded. It should also either have a keyboard / monitor connected or have ssh enabled with access from a remote computer. 
+
+## Update everything
+
+Make a start by updating and upgrading the OS:
+
+`sudo apt-get update`
+`sudo apt-get upgrade`
