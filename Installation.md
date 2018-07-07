@@ -123,3 +123,21 @@ pip3 install lxml
 pip3 install cssselect
 pip3 install python3-netsnmp
 ```
+
+## Set up the scheduled metrics checking
+
+To set up our schedule we need to edit the `crontab` file.
+
+```
+crontab -e
+```
+
+Once run it will open the crontab in the nano editor. We want to add in an entry at the end of the file that looks like the following;
+
+```
+* * * * * cd /srv/monitoring && python3 monitoring.py
+```
+
+This instructs the computer to run `monitoring.py` every minute.
+
+Save the file and we will have metric values written to our database every minute.
