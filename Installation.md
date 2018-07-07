@@ -119,6 +119,12 @@ sudo chmod -R 770 /srv/monitoring/
 
 Copy all the monitoring files into `/srv/monitoring/`
 
+Make sure that the permissions are correct so that the database can be accessed
+
+```
+chmod 666 /srv/monitoring/monitoring
+```
+
 Install sqlite, pip3, snmp and a bunch of modules for writing the scripts that will let us access information (Be aware of a fairly long delay when running the 'pip' commands below. Be patient).
 
 ```
