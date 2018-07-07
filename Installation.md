@@ -18,4 +18,12 @@ Make a start by updating and upgrading the OS:
 sudo apt-get update
 sudo apt-get upgrade
 ```
+# Install the Web Server
 
+The web server that we will use is called [NGINX](https://www.nginx.com/) (pronounced "Engine X"). It is lightweight, yet extremely powerful and it is widely used in large scale applications.
+
+We can start the install process using the following;
+
+```
+sudo apt-get install nginx php-fpm
+```
