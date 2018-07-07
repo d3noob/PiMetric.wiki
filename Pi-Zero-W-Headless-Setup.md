@@ -50,9 +50,11 @@ Unmount the SD card and install it in the Pi
 
 Power on and let the device go through the first boot routine which will expand the disk and reboot. Be patient. This may take around 90 seconds or so.
 
-Once done you should be able to determine the IP address by running `ping raspberrpi.local`. From the IP you should be able to ssh into the device vis `ssh pi@<ip-address>`. I have had occasion to reboot the Pi at this stage before. Unsure if related to problem or not.
+Once done you should be able to ssh into the Pi using `ssh pi@pimetric.local'. The default password for the 'pi' user is 'raspberry' (the recommendation is that you should change this).
+
+If you need to determine the IP address of the Pi we can do this by running `ping pimetric.local -4` (the '-4' forces it to use ip4 rather than ip6 which could get confusing). From the IP you should be able to ssh into the device via `ssh pi@<ip-address>`.
 
 # Traps for the unwary:
 
-- I found the first time that I was editing the file in Geany using new-line characters from Windows. This needs to be changed so that the file uses Unix/Linux new line characters.
+- I found the first time that I was editing the file in my text editor of choice in Windows (Geany) it was using new-line characters from Windows. This needs to be changed so that the file uses Unix/Linux new line characters.
 - For domain name resolution on an Ubuntu box have avahi-* installed `sudo apt install avahi-*`. On a Windows box install Bonjour (Apple software).
