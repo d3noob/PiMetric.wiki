@@ -101,6 +101,8 @@ sudo /etc/init.d/nginx restart
 
 Go to to the IP address of our Pi in a browser (in the example we are using it's 10.1.1.120) and type it in to the URL bar to test. A default web page should be displayed;
 
+Copy all the files from the downloaded `html` directory into the `/var/www/html` directory on the Pi
+
 ## Install the database and python script modules
 
 Crate and configure a new directory called monitoring in the `/srv` directory
@@ -141,3 +143,23 @@ Once run it will open the crontab in the nano editor. We want to add in an entry
 This instructs the computer to run `monitoring.py` every minute.
 
 Save the file and we will have metric values written to our database every minute.
+
+## Manage the size of the database
+
+While it's a great idea to save our local data into a database, we stand the risk of gradually letting that database fill up until it exceeds the capacity of our storage.
+
+We'll run a script called `db-manage.py` (which is already in `/srv/monitoring`) on a repeating schedule (via crontab again) and remove older records. 
+
+```
+crontab -e
+```
+
+We want to add in an entry at the end of the file that looks like the following;
+
+```
+5 0 * * * cd /srv/monitoring/ && python3 db-manage.py
+```
+
+This instructs the computer that at 5 minutes past the hour at midnight we change into the `/srv/monitoring` directory and we run the `db-manage.py` program.
+
+Save the file and every night our program will run on its designated schedule and will make sure to delete any records older than 14 days.  
