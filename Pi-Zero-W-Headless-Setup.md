@@ -6,7 +6,7 @@ This is a set of very generic setup instructions to get a Raspberry Pi Zero W co
 
 ## Downloading
 
-The best place to source the latest version of the Raspbian Operating System is to go to the [raspberrypi.org](http://www.raspberrypi.org/downloads/) page; http://www.raspberrypi.org/downloads/. Download the 'Lite' version (which doesn't use a desktop GUI). Always try to download our image files from the authoritative source!
+The best place to source the latest version of the Raspbian Operating System is to go to the [raspberrypi.org](http://www.raspberrypi.org/downloads/) page; http://www.raspberrypi.org/downloads/. Download the 'Lite' version (which doesn't use a desktop GUI). Always try to download image files from the authoritative source!
 
 This guide is written assuming the 'Stretch' version is being sourced, but it is likely that others will follow a similar path.
 
