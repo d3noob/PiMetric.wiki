@@ -162,4 +162,10 @@ We want to add in an entry at the end of the file that looks like the following;
 
 This instructs the computer that at 5 minutes past the hour at midnight we change into the `/srv/monitoring` directory and we run the `db-manage.py` program.
 
-Save the file and every night our program will run on its designated schedule and will make sure to delete any records older than 14 days.  
+Save the file and every night our program will run on its designated schedule and will make sure to delete any records older than 14 days.
+
+# We're done
+
+We should now have a functional installation of PiMetric. We should be able to browse to '[http://pimetric.local/read.php](http://pimetric.local/read.php)' to see the list of metrics currently installed and operating. Likewise we should be able to go to '[http://pimetric.local/main.php](http://pimetric.local/main.php)' to look at the operational view.
+
+From here you will want to think about adding your own metrics!
