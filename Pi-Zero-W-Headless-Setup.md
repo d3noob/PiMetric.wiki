@@ -54,6 +54,14 @@ Once done you should be able to ssh into the Pi using `ssh pi@raspberrypi.local'
 
 If you need to determine the IP address of the Pi we can do this by running `ping raspberrypi.local -4` (the '-4' forces it to use ip4 rather than ip6 which could get confusing). From the IP you should be able to ssh into the device from a console prompt or shell terminal via `ssh pi@<ip-address>`.
 
+Once you can ssh into the Pi run;
+
+```
+sudo raspi-config
+```
+
+This will allow you to set the host name (via the network settings menu). For the PiMetric project, the preferred host name is 'pimetric' (although it can be anything you would like).
+
 # Traps for the unwary:
 
 - I found the first time that I was editing the file in my text editor of choice in Windows (Geany) it was using new-line characters from Windows. This needs to be changed so that the file uses Unix/Linux new line characters.
