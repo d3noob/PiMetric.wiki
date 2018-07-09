@@ -50,9 +50,9 @@ Unmount the SD card and install it in the Pi
 
 Power on and let the device go through the first boot routine which will expand the disk and reboot. Be patient. This may take around 90 seconds or so.
 
-Once done you should be able to ssh into the Pi using `ssh pi@pimetric.local'. The default password for the 'pi' user is 'raspberry' (the recommendation is that you should change this).
+Once done you should be able to ssh into the Pi using `ssh pi@raspberrypi.local'. The default password for the 'pi' user is 'raspberry' (the recommendation is that you should change this).
 
-If you need to determine the IP address of the Pi we can do this by running `ping pimetric.local -4` (the '-4' forces it to use ip4 rather than ip6 which could get confusing). From the IP you should be able to ssh into the device from a console prompt or shell terminal via `ssh pi@<ip-address>`.
+If you need to determine the IP address of the Pi we can do this by running `ping raspberrypi.local -4` (the '-4' forces it to use ip4 rather than ip6 which could get confusing). From the IP you should be able to ssh into the device from a console prompt or shell terminal via `ssh pi@<ip-address>`.
 
 # Traps for the unwary:
 
