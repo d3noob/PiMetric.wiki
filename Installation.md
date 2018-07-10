@@ -105,6 +105,25 @@ sudo /etc/init.d/nginx restart
 
 Go to to the address of our Pi in a browser (in the example we are using it's http://pimetric.local, assuming that the host name was set during configuration of the Pi, but we could use the IP address of the Pi if necessary) and type it in to the URL bar to test. A default web page should be displayed;
 
+## Get the PiMetric Files
+
+To do this we will install git;
+
+```
+sudo apt-get install git
+```
+
+Then clone the PiMetric repository
+
+```
+git clone https://github.com/d3noob/PiMetric.git
+``` 
+
+This will have created a directory called `PiMetric` in your current working directory.
+
+
+
+
 Copy all the files from the downloaded `html` directory into the `/var/www/html` directory on the Pi
 
 ## Install the database and python script modules
