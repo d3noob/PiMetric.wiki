@@ -134,6 +134,7 @@ pip3 install mysqlclient
 pip3 install lxml
 pip3 install cssselect
 pip3 install python3-netsnmp
+pip install speedtest-cli
 ```
 
 ## Set up the scheduled metrics checking
