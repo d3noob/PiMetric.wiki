@@ -121,10 +121,11 @@ git clone https://github.com/d3noob/PiMetric.git
 
 This will have created a directory called `PiMetric` in your current working directory.
 
-
-
-
 Copy all the files from the downloaded `html` directory into the `/var/www/html` directory on the Pi
+
+```
+cp -r PiMetric/html/* /var/www/html/
+```
 
 ## Install the database and python script modules
 
@@ -137,6 +138,11 @@ sudo chmod -R 770 /srv/monitoring/
 ```
 
 Copy all the monitoring files into `/srv/monitoring/`
+
+```
+cp -r PiMetric/monitoring/* /srv/monitoring/
+
+```
 
 Make sure that the permissions are correct so that the database can be accessed
 
