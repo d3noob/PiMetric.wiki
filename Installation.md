@@ -153,13 +153,12 @@ chmod 666 /srv/monitoring/monitoring
 Install sqlite, pip3, snmp and a bunch of modules for writing the scripts that will let us access information (Be aware of a fairly long delay when running the 'pip' commands below. Be patient).
 
 ```
-sudo apt-get install sqlite3 python3-pip php7.0-sqlite3 snmp snmpd libsnmp-dev
+sudo apt-get install sqlite3 python3-pip php7.0-sqlite3 snmp snmpd libsnmp-dev speedtest-cli
 pip3 install requests
 pip3 install mysqlclient
 pip3 install lxml
 pip3 install cssselect
 pip3 install python3-netsnmp
-pip3 install pyspeedtest
 ```
 
 ## Set up the scheduled metrics checking
