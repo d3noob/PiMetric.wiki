@@ -195,7 +195,7 @@ We want to add in an entry at the end of the file that looks like the following;
 5 0 * * * cd /srv/monitoring/ && python3 db-manage.py
 ```
 
-This instructs the computer that at 5 minutes past the hour at midnight we change into the `/srv/monitoring` directory and we run the `db-manage.py` program.
+This instructs the computer that at 5 minutes past the hour at midnight to change into the `/srv/monitoring` directory and run the `db-manage.py` program.
 
 Save the file and every night our program will run on its designated schedule and will make sure to delete any records older than 14 days.
 
