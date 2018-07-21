@@ -38,7 +38,7 @@ We need to configure it for initial use, so unplug it and plug it back in again 
 
 Create a new file on the microSD card called `ssh`. It doesn't matter if the file has no content or has a `.txt` suffix. This allows ssh to be enabled on first boot.
 
-Once we have ssh access we’ll be able to configure our Raspberry Pi Remotely.
+Once we have ssh access we'll be able to configure our Raspberry Pi Remotely.
 
 To get the Pi to connect to the Wireless network create a new file on the SD card (in the same drive) with name of `wpa_supplicant.conf` and paste the following contents in there (Change ssid and password (psk) according to your own network).
 
@@ -66,206 +66,38 @@ Once done you should be able to ssh into the Pi using `ssh pi@raspberrypi.local'
 
 If you need to determine the IP address of the Pi we can do this by running `ping raspberrypi.local -4` (the '-4' forces it to use ip4 rather than ip6 which could get confusing). From the IP you should be able to ssh into the device from a console prompt or shell terminal via `ssh pi@<ip-address>`.
 
-Once you can ssh into the Pi run;
+# Carry out the installation
+
+Once you can ssh into the Pi we can download the setup script and give all users execute permissions;
 
 ```
-sudo raspi-config
+curl -L -O https://github.com/d3noob/PiMetric/raw/master/setup-pimetric-full.sh
+chmod 555 setup-pimetric-full.sh
 ```
 
-This will allow you to set the host name (via the network settings menu). For the PiMetric project, the preferred host name is 'pimetric' (although it can be anything you would like).
-
-T> For domain name resolution on an Ubuntu box have avahi-* installed `sudo apt install avahi-*`. On a Windows box install Bonjour (Apple software).
-
-## Update everything
-
-Make a start by updating and upgrading the OS:
+Now we can run the script to get the installation underway
 
 ```
-sudo apt-get update
-sudo apt-get upgrade
+sudo ./setup-pimetric-full.sh
 ```
 
-## Get the PiMetric Files
+Then script will take over from this point and complete the installation by doing the following;
 
-To do this we will install git;
-
-```
-sudo apt-get install git
-```
-
-Change into the `/srv` directory where we will be installing PiMetric
-
-```
-cd /srv
-```
-
-Then clone the PiMetric repository
-
-```
-sudo git clone https://github.com/d3noob/PiMetric.git
-``` 
-
-This will create a directory called `PiMetric` with all the required files in it. This will be our operating folder that we will want to edit and access. To make sure that we can do so correctly we will change the permissions / ownership of that folder:
-
-```
-sudo chown -R pi:www-data /srv/PiMetric/
-```
-
-Now we will allow the 'www-data' group permission to write to this directory.
-
-```
-sudo chmod -R 775 /srv/PiMetric/
-```
-
-Finally we can add the 'pi' user to the 'www-data' group.
-
-```
-sudo usermod -a -G www-data pi
-```
-
-Make sure that the permissions are correct so that the database can be accessed
-
-```
-chmod 666 /srv/PiMetric/monitoring/monitoring
-```
-
-# Install the Web Server
-
-The web server that we will use is called [NGINX](https://www.nginx.com/) (pronounced "Engine X"). It is lightweight, yet extremely powerful and it is widely used in large scale applications. At the same time we will install php.
-
-We can start the install process using the following;
-
-```
-sudo apt-get install nginx php-fpm
-```
-
-## Configure NGINX
-
-There are a few changes that we want to make to the way NXINX works and we do that by editing the configuration file  `/etc/nginx/sites-available/default`.
-
-```
-sudo nano /etc/nginx/sites-available/default
-```
-
-We want to include the option to redirect to an `index.php` file.:
-
-
-Replace the line:
-
-```
-index index.html index.htm index.nginx-debian.html;
-```
-
-with
-
-```
-index index.html index.htm index.php;
-```
-
-To set our desired root location for the web server replace the line:
-
-```
-root /var/www/html;
-
-```
-
-with
-
-```
-root /srv/PiMetric/html;
-```
-
-Now we want to edit the portion of the file that will handle all requests for resources that end in `.php`.  
-
-Replace the section of the file that looks like this;
-
-```
-        #location ~ \.php$ {
-        #       include snippets/fastcgi-php.conf;
-        
-        #       # With php-fpm (or other unix sockets):
-        #       fastcgi_pass unix:/var/run/php/php7.0-fpm.sock;
-        #       # With php-cgi (or other tcp sockets):
-        #       fastcgi_pass 127.0.0.1:9000;
-        #}
-```
-
-With this;
-
-```
-        location ~ \.php$ {
-                include snippets/fastcgi-php.conf;
-
-                # With php-fpm (or other unix sockets):
-                fastcgi_pass unix:/var/run/php/php7.0-fpm.sock;
-        #       # With php-cgi (or other tcp sockets):
-        #       fastcgi_pass 127.0.0.1:9000;
-        }
-```
-
-**Be careful to include the last curly brace at the bottom of that block!**
-
-
-Now let's create a suitable index.php test file with the following command:
-
-```
-echo "<?php phpinfo(); ?>" > /srv/PiMetric/html/index.php
-```
-
-Restart the NGINX service so that the changes we have made can take effect:
-
-```
-sudo /etc/init.d/nginx restart
-```
-
-Go to to the address of our Pi in a browser (in the example we are using it's http://pimetric.local, assuming that the host name was set during configuration of the Pi, but we could use the IP address of the Pi if necessary) and type it in to the URL bar to test. A default web page should be displayed;
-
-## Install the database and python script modules
-
-Install sqlite, pip3, snmp and a bunch of modules for writing the scripts that will let us access information (Be aware of a fairly long delay when running the 'pip' commands below. Be patient).
-
-```
-sudo apt-get install sqlite3 python3-pip php7.0-sqlite3 snmp snmpd libsnmp-dev speedtest-cli
-pip3 install requests mysqlclient lxml cssselect python3-netsnmp
-```
-
-## Set up the scheduled metrics checking
-
-To set up our schedule we need to edit the `crontab` file.
-
-```
-crontab -e
-```
-
-Add in an entry at the end of the file that looks like the following;
-
-```
-* * * * * cd /srv/PiMetric/monitoring && python3 monitoring.py
-```
-
-This instructs the computer to run `monitoring.py` every minute.
-
-Save the file and we will have metric values written to our database every minute.
-
-## Manage the size of the database
-
-While it's a great idea to save our local data into a database, we stand the risk of gradually letting that database fill up until it exceeds the capacity of our storage.
-
-We'll run a script called `db-manage.py` (which is already in `/srv/monitoring`) on a repeating schedule (via crontab again) and remove older records. 
-
-```
-crontab -e
-```
-
-We want to add in an entry at the end of the file that looks like the following;
-
-```
-5 0 * * * cd /srv/PiMetric/monitoring/ && python3 db-manage.py
-```
-
-This instructs the computer that at 5 minutes past the hour at midnight to change into the `/srv/monitoring` directory and run the `db-manage.py` program.
-
-Save the file and every night our program will run on its designated schedule and will make sure to delete any records older than 14 days.
+- Update and upgrade the OS
+- Get the PiMetric files from GitHub
+- Unzip the Files
+- Change the name of the directory
+- Change the permissions / ownership of the directory and files
+- Allow the 'www-data' group permission to write to the directory
+- Add the 'pi' user to the 'www-data' group.
+- Give the database the appropriate permissions for access
+- Install the NGINX web server and php
+- Configure NGINX to include php support and change the root location for the web server
+- Restart the NGINX service
+- Install the SQLite database and programs for accessing different metrics
+- Install the Python 3 script modules
+- Add the crontab lines
+- Reboot
 
 # We're done
 
