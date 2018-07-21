@@ -8,8 +8,6 @@ The instructions below should be sufficient to get you running, assuming that yo
 
 The starting point should be a Raspberry Pi with a fresh installation of Raspbian loaded. It should also either have a keyboard / monitor connected or have ssh enabled with access from a remote computer (remote access is definitely preferred). 
 
-We should also take the time to configure the locale, time appropriately along with network access. Either set the address as static or take a moment to give the Pi a host-name while in [raspi-config](https://www.raspberrypi.org/documentation/configuration/raspi-config.md). We will work on the assumption that the pi will have the hostname `pimetric` and will therefore be available at `pimetric.local`.
-
 This is a set of very generic setup instructions to get a Raspberry Pi configured for use. The aim is to be able to get the SD card image, write the image to the card with the appropriate information to allow boot and configuration. 
 
 # Downloading and writing Raspbian
@@ -18,7 +16,9 @@ The best place to source the latest version of the Raspbian Operating System is 
 
 This guide is written assuming the 'Stretch' version of Raspbian is being sourced, but it is likely that others will follow a similar path.
 
-Download and install [Etcher](https://etcher.io/) and start it up.
+# Load the Operating System image onto the SD card
+
+Download and install [Etcher](https://etcher.io/) and start it up. Etcher is an excellent piece of software to burn images reliably and simply. 
 
 Select the Raspbian img file to install.
 
@@ -32,7 +32,7 @@ Once written, Etcher will validate the write process (this can be disabled if de
 
 When the process is finished Etcher will automatically unmount the SD card.
 
-We need to configure it for initial use, so unplug it and plug it back in again to mount it and we will make some adjustments before we put it into the Pi.
+We need to configure the card for initial use, so unplug it and plug it back in again to mount it and we will make some adjustments before we put it into the Pi.
 
 # Configure the card
 
@@ -62,20 +62,26 @@ Unmount the SD card and install it in the Pi.
 
 Power on and let the device go through the first boot routine which will expand the disk and reboot. Be patient. This may take around 90 seconds or so.
 
-Once done you should be able to ssh into the Pi using `ssh pi@raspberrypi.local'. The default password for the 'pi' user is 'raspberry' (the recommendation is that you should change this).
+Once done you should be able to ssh into the Pi using `ssh pi@raspberrypi.local' from a terminal program. The default password for the 'pi' user is 'raspberry' (the recommendation is that you should change this).
 
 If you need to determine the IP address of the Pi we can do this by running `ping raspberrypi.local -4` (the '-4' forces it to use ip4 rather than ip6 which could get confusing). From the IP you should be able to ssh into the device from a console prompt or shell terminal via `ssh pi@<ip-address>`.
 
 # Carry out the installation
 
-Once you can ssh into the Pi we can download the setup script and give all users execute permissions;
+Once you can ssh into the Pi we can download the setup script, asign appropriate permissions and get started;
 
 ```
 curl -L -O https://github.com/d3noob/PiMetric/raw/master/setup-pimetric-full.sh
-chmod 555 setup-pimetric-full.sh
+chmod 775 setup-pimetric-full.sh
 ```
 
-Now we can run the script to get the installation underway
+At this point we need to decide what the domain name of the raspberry pi will be. The default is pimetric-test. This means that when we go to access the server from a web page, we do so using the address http://pimetric-test.local/main.php. If you want to change that name to something else, we will need to edit the `setup-pimetric-full.sh` file with the 'nano' editor and change the name on the line that says;
+
+```
+HOSTNAME="pimetric-test"
+```
+ 
+Now we can run the script to get the installation underway.
 
 ```
 sudo ./setup-pimetric-full.sh
