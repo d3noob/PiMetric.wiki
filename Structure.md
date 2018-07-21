@@ -14,7 +14,7 @@ The processes are individually scheduled and run via a cron job.
 
 The management is carried out using a simple CRUD system. This provides the ability create, edit, delete and view the metric information. While it is not intended to be a operational interface, it shares some features of one. 
 
-![The management CRUD options](https://raw.githubusercontent.com/d3noob/PiMetric/master/img/EditMetric.png)
+![The management CRUD options](img/EditMetric.png)
 
 The management system includes logging, validation and sanitization. This maintains the integrity of the SQLite database and the structure of the metrics. 
 
