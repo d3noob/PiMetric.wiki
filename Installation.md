@@ -40,7 +40,9 @@ Create a new file on the microSD card called `ssh`. It doesn't matter if the fil
 
 Once we have ssh access we'll be able to configure our Raspberry Pi Remotely.
 
-To get the Pi to connect to the Wireless network create a new file on the SD card (in the same drive) with name of `wpa_supplicant.conf` and paste the following contents in there (Change ssid and password (psk) according to your own network).
+If you have the Pi connected to a network via the ethernet connector (hard wired)  you should be good to continue. If you need to configure a wireless connection read on./..  
+
+To get the Pi to connect to the wireless network create a new file on the SD card (in the same drive) with name of `wpa_supplicant.conf` and paste the following contents in there (Change ssid and password (psk) according to your own network).
 
 ```
 ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
@@ -54,7 +56,7 @@ network={
 
 T> I found the first time that I was editing the file in my text editor of choice in Windows (Geany) it was using new-line characters from Windows. This needs to be changed so that the file uses Unix/Linux new line characters.
 
-`wpa_supplicant.conf` file will be copied to `/etc/wpa_supplicant/` directory on boot and our Pi will be connected to WiFi network automatically.
+`wpa_supplicant.conf` file will be copied to `/etc/wpa_supplicant/` directory on boot and our Pi will be connected to the WiFi network automatically.
 
 # Finalize basic setup
 
