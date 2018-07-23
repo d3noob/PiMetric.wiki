@@ -77,7 +77,7 @@ curl -L -O https://github.com/d3noob/PiMetric/raw/master/setup-pimetric-full.sh
 chmod 775 setup-pimetric-full.sh
 ```
 
-At this point we need to decide what the domain name of the raspberry pi will be. The default is pimetric-test. This means that when we go to access the server from a web page, we do so using the address http://pimetric-test.local/main.php. If you want to change that name to something else, we will need to edit the `setup-pimetric-full.sh` file with the 'nano' editor...
+At this point we need to decide what the domain name of the raspberry pi will be. The default is 'pimetric'. This means that when we go to access the server from a web page, we do so using the address http://pimetric.local/main.php. If you want to change that name to something else, we will need to edit the `setup-pimetric-full.sh` file with the 'nano' editor...
 
 ```
 nano setup-pimetric-full.sh
@@ -86,7 +86,7 @@ nano setup-pimetric-full.sh
 ... and change the name on the line that says;
 
 ```
-HOSTNAME="pimetric-test"
+HOSTNAME="pimetric"
 ```
  
 Now we can run the script to get the installation underway.
